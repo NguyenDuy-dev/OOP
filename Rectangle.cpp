@@ -62,16 +62,29 @@ std::string Rectangle::ToString() const
 Rectangle *Rectangle::Parse(std::string line)
 {
     std::vector<std::string> tokens = Tokenizer::Parse(line, "), ");
-    Point *topLeft = Point::Parse(tokens[0]);
-    Point *botRight = Point::Parse(tokens[1]);
+    if (tokens.size() != 2)
+    {
+        throw std::invalid_argument("Invalid rectangle format.");
+    }
 
-    Rectangle *res = new Rectangle(*topLeft, *botRight);
-    delete topLeft;
-    delete botRight;
-    topLeft = nullptr;
-    botRight = nullptr;
+    Point *topLeft = nullptr;
+    Point *botRight = nullptr;
+    try
+    {
+        topLeft = Point::Parse(tokens[0]);
+        botRight = Point::Parse(tokens[1]);
 
-    return res;
+        Rectangle *res = new Rectangle(*topLeft, *botRight);
+        delete topLeft;
+        delete botRight;
+        return res;
+    }
+    catch (...)
+    {
+        delete topLeft;
+        delete botRight;
+        throw;
+    }
 }
 
 std::istream &operator>>(std::istream &inp, Rectangle &rec)

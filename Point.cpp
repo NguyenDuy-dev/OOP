@@ -19,6 +19,10 @@ Point::~Point()
 
 float Point::CalcDistanceTo(const Point *other) const
 {
+    if (!other)
+    {
+        throw std::invalid_argument("Point cannot be null.");
+    }
     float dx = _x - other->_x;
     float dy = _y - other->_y;
 
@@ -27,6 +31,10 @@ float Point::CalcDistanceTo(const Point *other) const
 
 float Point::CalcDistance(const Point *a, const Point *b)
 {
+    if (!a || !b)
+    {
+        throw std::invalid_argument("Point cannot be null.");
+    }
     return a->CalcDistanceTo(b);
 }
 
@@ -45,6 +53,10 @@ Point *Point::Parse(std::string line)
             skipBracket += c;
 
     std::vector<std::string> tokens = Tokenizer::Parse(skipBracket, ", ");
+    if (tokens.size() != 2)
+    {
+        throw std::invalid_argument("Invalid point format.");
+    }
 
     float tu = std::stof(tokens[0]);
     float mau = std::stof(tokens[1]);

@@ -32,6 +32,8 @@ public:
 
     void setA(const Point *A)
     {
+        if (!A)
+            throw std::invalid_argument("Point cannot be null.");
         if (_A)
         {
             delete _A;
@@ -43,6 +45,8 @@ public:
 
     void setB(const Point *B)
     {
+        if (!B)
+            throw std::invalid_argument("Point cannot be null.");
         if (_B)
         {
             delete _B;
@@ -54,6 +58,8 @@ public:
 
     void setC(const Point *C)
     {
+        if (!C)
+            throw std::invalid_argument("Point cannot be null.");
         if (_C)
         {
             delete _C;

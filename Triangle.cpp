@@ -59,19 +59,33 @@ std::string Triangle::ToString() const
 Triangle *Triangle::Parse(std::string line)
 {
     std::vector<std::string> tokens = Tokenizer::Parse(line, "), ");
-    Point *A = Point::Parse(tokens[0]);
-    Point *B = Point::Parse(tokens[1]);
-    Point *C = Point::Parse(tokens[2]);
+    if (tokens.size() != 3)
+    {
+        throw std::invalid_argument("Invalid triangle format.");
+    }
 
-    Triangle *res = new Triangle(*A, *B, *C);
-    delete A;
-    delete B;
-    delete C;
-    A = nullptr;
-    B = nullptr;
-    C = nullptr;
+    Point *A = nullptr;
+    Point *B = nullptr;
+    Point *C = nullptr;
+    try
+    {
+        A = Point::Parse(tokens[0]);
+        B = Point::Parse(tokens[1]);
+        C = Point::Parse(tokens[2]);
 
-    return res;
+        Triangle *res = new Triangle(*A, *B, *C);
+        delete A;
+        delete B;
+        delete C;
+        return res;
+    }
+    catch (...)
+    {
+        delete A;
+        delete B;
+        delete C;
+        throw;
+    }
 }
 
 std::istream &operator>>(std::istream &inp, Triangle &t)

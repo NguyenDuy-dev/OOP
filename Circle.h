@@ -22,6 +22,10 @@ public:
 
     void setRadius(const float &rad)
     {
+        if (rad < 0.0f)
+        {
+            throw std::invalid_argument("Radius cannot be negative.");
+        }
         _radius = rad;
     }
 

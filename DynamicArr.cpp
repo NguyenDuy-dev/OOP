@@ -34,7 +34,17 @@ int DynamicArray::GetAt(int index)
 
 DynamicArray::DynamicArray() : _arr(nullptr), _len(0) {}
 
-DynamicArray::DynamicArray(int *arr, const int len) : _arr(arr), _len(len) {}
+DynamicArray::DynamicArray(int *arr, const int len) : _arr(arr), _len(len)
+{
+    if (len < 0 || len > 300000)
+    {
+        throw std::invalid_argument("Invalid array length.");
+    }
+    if (len > 0 && !arr)
+    {
+        throw std::invalid_argument("Array pointer cannot be null.");
+    }
+}
 
 DynamicArray::DynamicArray(const DynamicArray &other) : _arr(nullptr), _len(0)
 {
@@ -78,18 +88,29 @@ std::string DynamicArray::ToString() const
 
 DynamicArray *DynamicArray::Parse(std::string line)
 {
+    if (line.empty())
+    {
+        throw std::invalid_argument("Invalid array format.");
+    }
+
     std::vector<std::string> tokens = Tokenizer::Parse(line, ", ");
     int len = tokens.size();
     int *arr = new int[len + 3];
 
-    for (int i = 0; i < len; ++i)
+    try
     {
-        arr[i] = stoi(tokens[i]);
+        for (int i = 0; i < len; ++i)
+        {
+            arr[i] = stoi(tokens[i]);
+        }
+
+        return new DynamicArray(arr, len);
     }
-
-    DynamicArray *dA = new DynamicArray(arr, len);
-
-    return dA;
+    catch (...)
+    {
+        delete[] arr;
+        throw;
+    }
 }
 
 std::istream &operator>>(std::istream &inp, DynamicArray &arr)

@@ -52,16 +52,29 @@ std::string Line::ToString() const
 Line *Line::Parse(std::string line)
 {
     std::vector<std::string> tokens = Tokenizer::Parse(line, "), ");
-    Point *start = Point::Parse(tokens[0]);
-    Point *end = Point::Parse(tokens[1]);
+    if (tokens.size() != 2)
+    {
+        throw std::invalid_argument("Invalid line format.");
+    }
 
-    Line *res = new Line(*start, *end);
-    delete start;
-    delete end;
-    start = nullptr;
-    end = nullptr;
+    Point *start = nullptr;
+    Point *end = nullptr;
+    try
+    {
+        start = Point::Parse(tokens[0]);
+        end = Point::Parse(tokens[1]);
 
-    return res;
+        Line *res = new Line(*start, *end);
+        delete start;
+        delete end;
+        return res;
+    }
+    catch (...)
+    {
+        delete start;
+        delete end;
+        throw;
+    }
 }
 
 std::istream &operator>>(std::istream &inp, Line &line)

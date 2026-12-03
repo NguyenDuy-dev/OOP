@@ -5,8 +5,13 @@ Circle::Circle() : _center(new Point()), _radius(0)
     ++InstanceCount;
 }
 
-Circle::Circle(const Point &center, const float &rad) : _center(new Point(center)), _radius(rad)
+Circle::Circle(const Point &center, const float &rad) : _center(nullptr), _radius(rad)
 {
+    if (rad < 0.0f)
+    {
+        throw std::invalid_argument("Radius cannot be negative.");
+    }
+    _center = new Point(center);
     ++InstanceCount;
 }
 
@@ -52,15 +57,27 @@ std::string Circle::ToString() const
 
 Circle *Circle::Parse(std::string line)
 {
-    std::vector <std::string> tokens = Tokenizer::Parse(line, "), ");
-    Point* center = Point::Parse(tokens[0]);
-    float radius = std::stof(tokens[1]);
+    std::vector<std::string> tokens = Tokenizer::Parse(line, "), ");
+    if (tokens.size() != 2)
+    {
+        throw std::invalid_argument("Invalid circle format.");
+    }
 
-    Circle *res = new Circle(*center, radius);
-    delete center;
-    center = nullptr;
-    
-    return res;
+    Point *center = nullptr;
+    try
+    {
+        center = Point::Parse(tokens[0]);
+        float radius = std::stof(tokens[1]);
+
+        Circle *res = new Circle(*center, radius);
+        delete center;
+        return res;
+    }
+    catch (...)
+    {
+        delete center;
+        throw;
+    }
 }
 
 std::istream &operator>>(std::istream &inp, Circle &circle)
