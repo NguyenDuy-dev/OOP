@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug DemoOOP",
+            "type": "cppdbg",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/MainProg",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+
+            "environment": [],
+            "externalConsole": false,
+
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+
+            "setupCommands": [
+                {
+                    "description": "Disable debuginfod",
+                    "text": "set debuginfod urls ",
+                    "ignoreFailures": true
+                }
+            ],
+
+            "preLaunchTask": "Build DemoOOP"
+        }
+    ]
+}
