@@ -6,6 +6,8 @@
 #include "Triangle.h"
 #include "Student.h"
 #include "Fraction.h"
+#include "Date.h"
+#include "Time.h"
 
 using namespace std;
 
@@ -16,6 +18,7 @@ int Circle::InstanceCount = 0;
 int Triangle::InstanceCount = 0;
 int Student::InstanceCount = 0;
 int Fraction::InstanceCount = 0;
+int Date::InstanceCount = 0;
 
 int main()
 {
@@ -71,8 +74,8 @@ int main()
      Fraction *frac = Fraction::Parse("6/12");
      Student *stu = Student::Parse("Nguyen Viet Long");
      DynamicArray *arr = DynamicArray::Parse("5, 8, 12, 15, 612, 19");
-     // Time *time = Time::Parse("12:13:46");
-     // Date *date = Date::Parse("24/12/2018");
+     Time *time = Time::Parse("12:13:46");
+     Date *date = Date::Parse("24/12/2018");
 
      cout << "1. Line:         " << line->ToString() << endl;
      cout << "2. Rectangle:    " << rect->ToString() << endl;
@@ -81,8 +84,8 @@ int main()
      cout << "5. Fraction:     " << frac->ToString() << endl;
      cout << "6. Student:      " << stu->ToString() << endl;
      cout << "7. DynamicArray: " << arr->ToString() << endl;
-     // cout << "8. Time:         " << time->ToString() << endl;
-     // cout << "9. Date:         " << date->ToString() << endl;
+     cout << "8. Time:         " << time->ToString() << endl;
+     cout << "9. Date:         " << date->ToString() << endl;
 
      // Thu hồi toàn bộ bộ nhớ động
      delete line;
@@ -92,8 +95,8 @@ int main()
      delete frac;
      delete stu;
      delete arr;
-     // delete time;
-     // delete date;
+     delete time;
+     delete date;
 
      return 0;
 }
